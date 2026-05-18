@@ -1,0 +1,79 @@
+<script>
+  import { onMount, onDestroy } from 'svelte';
+  import { steps } from '$lib/steps.js';
+
+  export let currentStep = 0;
+
+  let scroller;
+
+  onMount(async () => {
+    const { default: scrollama } = await import('scrollama');
+    scroller = scrollama();
+
+    scroller
+      .setup({ step: '.scroll-step', offset: 0.5 })
+      .onStepEnter(({ index }) => { currentStep = index; });
+
+    const onResize = () => scroller.resize();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  });
+
+  onDestroy(() => scroller?.destroy());
+</script>
+
+<div class="steps-container">
+  {#each steps as step, i}
+    <div class="scroll-step" class:active={currentStep === i}>
+      <div class="step-card">
+        <p>{step.text}</p>
+      </div>
+    </div>
+  {/each}
+  <div class="spacer" />
+</div>
+
+<style>
+  .steps-container {
+    position: relative;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .scroll-step {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 2.5rem;
+    pointer-events: none;
+  }
+
+  .step-card {
+    background: rgba(255, 255, 255, 0.93);
+    border-left: 3px solid #e63946;
+    padding: 1.5rem 1.75rem;
+    max-width: 360px;
+    border-radius: 2px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+    pointer-events: auto;
+    transition: opacity 0.3s;
+    opacity: 0.6;
+  }
+
+  .scroll-step.active .step-card {
+    opacity: 1;
+  }
+
+  .step-card p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #1a1a2e;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  .spacer {
+    height: 50vh;
+  }
+</style>
