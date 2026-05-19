@@ -53,3 +53,7 @@ analysis/       # Jupyter notebooks and raw data
 ## GenAI Statement
 
 I used Claude Code to help me generate the Svelte code to create the visualisation and the page that previews the piece. The data preprocessing, writing, and process of inspiration for the piece is my own. 
+
+## Acknowledgements
+
+Thank you also to Corbin Cerby who contributed to the data collection and research used for this article.
