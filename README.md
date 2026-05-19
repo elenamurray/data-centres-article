@@ -11,7 +11,7 @@ Live site: https://data-journalism-26.github.io/final-project-elena_m_final/
 
 An interactive data journalism piece examining whether the rapid expansion of data centres in Virginia is driving up electricity prices for residents.
 
-The project combines scrollytelling maps, interactive line charts, and a difference-in-differences panel analysis to explore the relationship between data centre growth and wholesale electricity prices at the census tract level.
+The project combines scrollytelling maps and interactive line charts to explore the relationship between data centre growth and wholesale electricity prices.
 
 ---
 
@@ -23,14 +23,18 @@ The project combines scrollytelling maps, interactive line charts, and a differe
 - [Scrollama](https://github.com/russellsamora/scrollama) — scrollytelling
 - Python / Jupyter notebooks — data analysis
 
+A note on the data analysis: some notebooks, including the code required to download the PJM Wholesale (LMP) Electricity Price data, or the code used to construct the matched census tract panel used for Graph 3, is not included in this repo as it was done as part of my thesis research. However, the methodology section at the end of the article explains how the data was collected, and any steps done as part of the pre-processing. 
+
 ---
 
 ## Data sources
 
-- **PJM Interconnection** — locational marginal pricing (LMP) data by pnode, 2015–2025
-- **U.S. Energy Information Administration** — retail electricity prices by state, annual
-- **U.S. Census Bureau** — census tract geographies
-- **IM3 Open Source Data Center Atlas** — data centre locations
+- **IM3 Open Source Data Center Atlas** — operational and planned data centre locations across the United States
+- **Data Center Watch** — data centre project delays, cancellations, and community opposition tracking
+- **PJM Interconnection** — locational marginal pricing (LMP) data by pricing node (pnode), 2015–2025
+- **U.S. Census Bureau (ACS 5-Year Estimates)** — demographic and geographic data
+- **U.S. Energy Information Administration (EIA)** — retail electricity prices by state and customer sector
+- **OurGridFuture / Oak Ridge National Laboratory** — electricity substation location data
 
 ---
 
@@ -46,15 +50,10 @@ analysis/       # Jupyter notebooks and raw data
 
 ---
 
-## Running locally
+## GenAI Statement
 
-```bash
-npm install
-npm run dev
-```
+I used Claude Code to help me generate the Svelte code to create the visualisation and the page that previews the piece. The data preprocessing, writing, and process of inspiration for the piece is my own. 
 
-To deploy:
+## Acknowledgements
 
-```bash
-npm run deploy
-```
+Thank you also to Corbin Cerby who contributed to the data collection and research used for this article.
