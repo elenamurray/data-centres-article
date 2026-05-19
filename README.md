@@ -23,6 +23,8 @@ The project combines scrollytelling maps and interactive line charts to explore 
 - [Scrollama](https://github.com/russellsamora/scrollama) — scrollytelling
 - Python / Jupyter notebooks — data analysis
 
+A note on the data analysis: some notebooks, including the code required to download the PJM Wholesale (LMP) Electricity Price data, or the code used to construct the matched census tract panel used for Graph 3, is not included in this repo as it was done as part of my thesis research. However, the methodology section at the end of the article explains how the data was collected, and any steps done as part of the pre-processing. 
+
 ---
 
 ## Data sources
@@ -48,15 +50,6 @@ analysis/       # Jupyter notebooks and raw data
 
 ---
 
-## Running locally
+## GenAI Statement
 
-```bash
-npm install
-npm run dev
-```
-
-To deploy:
-
-```bash
-npm run deploy
-```
+I used Claude Code to help me generate the Svelte code to create the visualisation and the page that previews the piece. The data preprocessing, writing, and process of inspiration for the piece is my own. 
