@@ -1,0 +1,72 @@
+[
+  {
+    "year": 2015,
+    "residential": 11.36,
+    "commercial": 7.93,
+    "industrial": 6.56,
+    "wholesale": 3.646
+  },
+  {
+    "year": 2016,
+    "residential": 11.55,
+    "commercial": 8.01,
+    "industrial": 6.51,
+    "wholesale": 2.9993
+  },
+  {
+    "year": 2017,
+    "residential": 11.73,
+    "commercial": 8.32,
+    "industrial": 6.86,
+    "wholesale": 3.1056
+  },
+  {
+    "year": 2018,
+    "residential": 12.07,
+    "commercial": 8.18,
+    "industrial": 6.85,
+    "wholesale": 3.8843
+  },
+  {
+    "year": 2019,
+    "residential": 12.03,
+    "commercial": 7.63,
+    "industrial": 6.28,
+    "wholesale": 2.7297
+  },
+  {
+    "year": 2020,
+    "residential": 11.96,
+    "commercial": 7.79,
+    "industrial": 6.49,
+    "wholesale": 2.1597
+  },
+  {
+    "year": 2021,
+    "residential": 13.34,
+    "commercial": 9.66,
+    "industrial": 7.99,
+    "wholesale": 4.1764
+  },
+  {
+    "year": 2022,
+    "residential": 14.26,
+    "commercial": 8.95,
+    "industrial": 8.92,
+    "wholesale": 8.1927
+  },
+  {
+    "year": 2023,
+    "residential": 14.41,
+    "commercial": 8.72,
+    "industrial": 8.99,
+    "wholesale": 3.3198
+  },
+  {
+    "year": 2024,
+    "residential": 15.28,
+    "commercial": 9.55,
+    "industrial": 9.45,
+    "wholesale": 3.4365
+  }
+]

@@ -121,7 +121,7 @@
         type: 'geojson',
         data: '/data/datacenters.geojson',
         cluster: true,
-        clusterMaxZoom: 8,
+        clusterMaxZoom: 12,
         clusterRadius: 45
       });
 
@@ -423,6 +423,7 @@
         });
       });
 
+
       mapLoaded = true;
       updateClusterSizes();
       goToStep(currentStep);
@@ -491,11 +492,10 @@
     map.setLayoutProperty('us-states-fill',   'visibility', vis('visible'));
     map.setLayoutProperty('us-states-border', 'visibility', vis('visible'));
     map.setLayoutProperty('state-labels',     'visibility', vis('visible'));
-    const showPoints = !satellite && (projects || step.id === 'data-centre-alley');
-    map.setLayoutProperty('dc-all-points',    'visibility', showPoints ? 'visible' : 'none');
+    map.setLayoutProperty('dc-all-points',    'visibility', (!satellite && projects) ? 'visible' : 'none');
     map.setLayoutProperty('dc-clusters',      'visibility', (satellite || projects) ? 'none' : 'visible');
     map.setLayoutProperty('dc-cluster-count', 'visibility', (satellite || projects) ? 'none' : 'visible');
-    map.setLayoutProperty('dc-unclustered',   'visibility', (satellite || projects || step.id === 'data-centre-alley') ? 'none' : 'visible');
+    map.setLayoutProperty('dc-unclustered',   'visibility', (satellite || projects) ? 'none' : 'visible');
     map.setLayoutProperty('dc-virginia',      'visibility', vis('visible'));
 
     const showProjects = !satellite && (step.id === 'us-projects' || step.id === 'us-return');
@@ -517,19 +517,11 @@
     map.setPaintProperty('dc-unclustered', 'icon-halo-color', 'rgba(0,0,0,0)');
     map.setPaintProperty('dc-unclustered', 'icon-halo-width', 0);
 
-    if (step.id === 'data-centre-alley') {
-      map.setPaintProperty('dc-all-points', 'circle-color',        '#6699ff');
-      map.setPaintProperty('dc-all-points', 'circle-opacity',      0.85);
-      map.setPaintProperty('dc-all-points', 'circle-radius',       ['interpolate', ['linear'], ['zoom'], 8, 5, 12, 8]);
-      map.setPaintProperty('dc-all-points', 'circle-stroke-width', 1.5);
-      map.setPaintProperty('dc-all-points', 'circle-stroke-color', '#ffffff');
-    } else {
-      map.setPaintProperty('dc-all-points', 'circle-color',        '#6699ff');
-      map.setPaintProperty('dc-all-points', 'circle-opacity',      0.3);
-      map.setPaintProperty('dc-all-points', 'circle-radius',       ['interpolate', ['linear'], ['zoom'], 3, 4, 8, 7, 12, 12]);
-      map.setPaintProperty('dc-all-points', 'circle-stroke-width', 1);
-      map.setPaintProperty('dc-all-points', 'circle-stroke-color', '#ffffff');
-    }
+    map.setPaintProperty('dc-all-points', 'circle-color',        '#6699ff');
+    map.setPaintProperty('dc-all-points', 'circle-opacity',      0.3);
+    map.setPaintProperty('dc-all-points', 'circle-radius',       ['interpolate', ['linear'], ['zoom'], 3, 4, 8, 7, 12, 12]);
+    map.setPaintProperty('dc-all-points', 'circle-stroke-width', 1);
+    map.setPaintProperty('dc-all-points', 'circle-stroke-color', '#ffffff');
   }
 
   onDestroy(() => {

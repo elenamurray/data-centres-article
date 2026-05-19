@@ -1,6 +1,4 @@
 <script>
-  export let stepId = '';
-
   let windowWidth = 1440;
   $: s = Math.max(0.55, Math.min(1, windowWidth / 1440));
   $: containerSize = Math.round(32 * s);
@@ -18,24 +16,17 @@
 
 <div class="legend">
   <p class="title">Data Centres</p>
-  {#if stepId === 'data-centre-alley'}
+  {#each clusters as c}
     <div class="row">
-      <span class="dot"></span>
-      <span>Each point = 1 data centre</span>
+      <span class="swatch-wrap" style="width:{containerSize}px; height:{containerSize}px;">
+        <span
+          class="icon-swatch"
+          style="width:{Math.round(c.size * s)}px; height:{Math.round(c.size * s)}px; background-color:{c.color};"
+        ></span>
+      </span>
+      <span>{c.label}</span>
     </div>
-  {:else}
-    {#each clusters as c}
-      <div class="row">
-        <span class="swatch-wrap" style="width:{containerSize}px; height:{containerSize}px;">
-          <span
-            class="icon-swatch"
-            style="width:{Math.round(c.size * s)}px; height:{Math.round(c.size * s)}px; background-color:{c.color};"
-          ></span>
-        </span>
-        <span>{c.label}</span>
-      </div>
-    {/each}
-  {/if}
+  {/each}
 </div>
 
 <style>
@@ -76,16 +67,6 @@
     flex-shrink: 0;
     -webkit-mask: url('/icon.png') center / contain no-repeat;
     mask: url('/icon.png') center / contain no-repeat;
-  }
-
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #6699ff;
-    flex-shrink: 0;
-    outline: 1.5px solid #ffffff;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
   }
 
   .row span:last-child {

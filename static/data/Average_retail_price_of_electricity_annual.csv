@@ -1,0 +1,30 @@
+Average retail price of electricity annual
+https://www.eia.gov/electricity/data/browser/#/topic/7?agg=0,1&geo=g0000001&endsec=u&linechart=ELEC.PRICE.US-RES.A~ELEC.PRICE.VA-ALL.A~ELEC.PRICE.VA-RES.A~ELEC.PRICE.VA-COM.A~ELEC.PRICE.VA-IND.A~ELEC.PRICE.US-ALL.A~ELEC.PRICE.US-COM.A~ELEC.PRICE.US-IND.A&columnchart=ELEC.PRICE.US-ALL.A&map=ELEC.PRICE.US-ALL.A&freq=A&start=2015&end=2025&ctype=linechart&ltype=pin&rtype=s&pin=&rse=0&maptype=0
+19:08:05 GMT+0200 (Central European Summer Time)
+Data source: U.S. Energy Information Administration
+Year,United States residential cents per kilowatthour,Virginia all sectors cents per kilowatthour,Virginia residential cents per kilowatthour,Virginia commercial cents per kilowatthour,Virginia industrial cents per kilowatthour,United States all sectors cents per kilowatthour,United States commercial cents per kilowatthour,United States industrial cents per kilowatthour
+2024,17.3,11.41,15.28,9.55,9.45,13.63,13.41,8.62
+2023,16.48,10.62,14.41,8.72,8.99,12.94,12.75,8.13
+2022,16,10.68,14.26,8.95,8.92,12.68,12.59,8.04
+2021,15.04,10.75,13.34,9.66,7.99,12.36,12.41,8.32
+2020,13.66,9.14,11.96,7.79,6.49,11.1,11.22,7.18
+2019,13.15,9.16,12.03,7.63,6.28,10.59,10.59,6.67
+2018,13.01,9.52,12.07,8.18,6.85,10.54,10.68,6.81
+2017,12.87,9.48,11.73,8.32,6.86,10.53,10.67,6.92
+2016,12.89,9.18,11.55,8.01,6.51,10.48,10.66,6.88
+2015,12.55,9.09,11.36,7.93,6.56,10.27,10.43,6.76
+2014,12.65,9.31,11.37,8.21,6.95,10.41,10.64,6.91
+2013,12.52,9.17,11.1,8.15,6.89,10.44,10.74,7.1
+2012,12.13,8.96,10.84,8,6.63,10.07,10.26,6.89
+2011,11.88,9.07,11.08,8.08,6.72,9.84,10.09,6.67
+2010,11.72,8.84,10.64,7.95,6.49,9.9,10.24,6.82
+2009,11.54,8.69,10.45,7.65,6.66,9.83,10.19,6.77
+2008,11.51,8.93,10.61,8.06,6.91,9.82,10.16,6.83
+2007,11.26,8,9.62,7.32,5.82,9.74,10.26,6.96
+2006,10.65,7.12,8.74,6.38,5.07,9.13,9.65,6.39
+2005,10.4,6.86,8.49,6.21,4.69,8.9,9.46,6.16
+2004,9.45,6.64,8.16,6.05,4.46,8.14,8.67,5.73
+2003,8.95,6.43,7.99,5.88,4.27,7.61,8.17,5.25
+2002,8.72,6.27,7.76,5.74,4.23,7.44,8.03,5.11
+2001,8.44,6.23,7.79,5.87,4.13,7.2,7.89,4.88
+2000,8.58,6.18,7.79,5.85,4.16,7.29,7.92,5.05
