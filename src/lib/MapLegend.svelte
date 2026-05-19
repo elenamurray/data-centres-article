@@ -1,23 +1,41 @@
 <script>
+  export let stepId = '';
+
+  let windowWidth = 1440;
+  $: s = Math.max(0.55, Math.min(1, windowWidth / 1440));
+  $: containerSize = Math.round(32 * s);
+
   const clusters = [
-    { label: '100+ facilities', color: '#005DFF', radius: 18 },
-    { label: '50–99 facilities', color: '#2e6fff', radius: 13 },
-    { label: '10–49 facilities', color: '#6699ff', radius: 9 },
-    { label: '1–9 facilities',   color: '#b3cbff', radius: 6 },
+    { label: '300+ facilities',    color: '#003DB3', size: 28 },
+    { label: '100–299 facilities', color: '#005DFF', size: 23 },
+    { label: '50–99 facilities',   color: '#2e6fff', size: 18 },
+    { label: '10–49 facilities',   color: '#6699ff', size: 13 },
+    { label: '1–9 facilities',     color: '#b3cbff', size: 9 },
   ];
 </script>
 
+<svelte:window bind:innerWidth={windowWidth} />
+
 <div class="legend">
   <p class="title">Data Centres</p>
-  {#each clusters as c}
+  {#if stepId === 'data-centre-alley'}
     <div class="row">
-      <svg width="36" height="36" viewBox="0 0 36 36">
-        <circle cx="18" cy="18" r={c.radius} fill={c.color} fill-opacity="0.8"
-          stroke="#fff" stroke-width="0.8" stroke-opacity="0.4" />
-      </svg>
-      <span>{c.label}</span>
+      <span class="dot"></span>
+      <span>Each point = 1 data centre</span>
     </div>
-  {/each}
+  {:else}
+    {#each clusters as c}
+      <div class="row">
+        <span class="swatch-wrap" style="width:{containerSize}px; height:{containerSize}px;">
+          <span
+            class="icon-swatch"
+            style="width:{Math.round(c.size * s)}px; height:{Math.round(c.size * s)}px; background-color:{c.color};"
+          ></span>
+        </span>
+        <span>{c.label}</span>
+      </div>
+    {/each}
+  {/if}
 </div>
 
 <style>
@@ -46,11 +64,31 @@
     margin-bottom: 0.1rem;
   }
 
-  .row svg {
+  .swatch-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
   }
 
-  .row span {
+  .icon-swatch {
+    display: block;
+    flex-shrink: 0;
+    -webkit-mask: url('/icon.png') center / contain no-repeat;
+    mask: url('/icon.png') center / contain no-repeat;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #6699ff;
+    flex-shrink: 0;
+    outline: 1.5px solid #ffffff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+  }
+
+  .row span:last-child {
     font-family: 'Helvetica Neue', sans-serif;
     font-size: 0.72rem;
     color: #444;

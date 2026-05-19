@@ -3,12 +3,14 @@
   import Scrollyteller from '$lib/Scrollyteller.svelte';
   import Timelapse from '$lib/Timelapse.svelte';
   import MapLegend from '$lib/MapLegend.svelte';
+  import ProjectsLegend from '$lib/ProjectsLegend.svelte';
   import { steps } from '$lib/steps.js';
   import { fly, fade } from 'svelte/transition';
 
   let currentStep = 0;
   $: showTimelapse = steps[currentStep]?.showTimelapse ?? false;
-  $: showLegend = !steps[currentStep]?.satellite && !steps[currentStep]?.showTimelapse;
+  $: showLegend = !steps[currentStep]?.satellite && !steps[currentStep]?.showTimelapse && steps[currentStep]?.id !== 'us-projects' && steps[currentStep]?.id !== 'us-return';
+  $: showProjectsLegend = steps[currentStep]?.id === 'us-projects' || steps[currentStep]?.id === 'us-return';
 </script>
 
 <svelte:head>
@@ -50,7 +52,12 @@
     <Map {currentStep} />
     {#if showLegend}
       <div class="legend-container" transition:fade={{ duration: 300 }}>
-        <MapLegend />
+        <MapLegend stepId={steps[currentStep]?.id ?? ''} />
+      </div>
+    {/if}
+    {#if showProjectsLegend}
+      <div class="legend-container" transition:fade={{ duration: 300 }}>
+        <ProjectsLegend />
       </div>
     {/if}
     {#if showTimelapse}

@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "name": "Tract Arizona project", "company": "Tract", "status": "Blocked", "value_b": 14.00 }, "geometry": { "type": "Point", "coordinates": [-112.4402, 33.3478] } },
+    { "type": "Feature", "properties": { "name": "Harper Road Technology Park", "company": "Diode Ventures", "status": "Blocked", "value_b": 1.50 }, "geometry": { "type": "Point", "coordinates": [-94.4676, 38.7231] } },
+    { "type": "Feature", "properties": { "name": "Chesterton Data Center", "company": "Provident Realty Advisors", "status": "Blocked", "value_b": 1.30 }, "geometry": { "type": "Point", "coordinates": [-87.0642, 41.6106] } },
+    { "type": "Feature", "properties": { "name": "DC Blox Richmond", "company": "DC Blox", "status": "Blocked", "value_b": 0.50 }, "geometry": { "type": "Point", "coordinates": [-77.4073, 37.4416] } },
+    { "type": "Feature", "properties": { "name": "Catlett Station Data Center", "company": "Headwaters Site Development", "status": "Blocked", "value_b": 0.40 }, "geometry": { "type": "Point", "coordinates": [-77.6405, 38.6649] } },
+    { "type": "Feature", "properties": { "name": "Cascade Locks Data Center", "company": "Roundhouse Digital Infrastructure", "status": "Blocked", "value_b": 0.10 }, "geometry": { "type": "Point", "coordinates": [-121.8903, 45.6693] } },
+    { "type": "Feature", "properties": { "name": "PW Digital Gateway", "company": "QTS & Compass", "status": "Delayed", "value_b": 24.70 }, "geometry": { "type": "Point", "coordinates": [-77.6071, 38.7839] } },
+    { "type": "Feature", "properties": { "name": "Brandy Station Data Center", "company": "Culpeper Acquisitions", "status": "Delayed", "value_b": 12.00 }, "geometry": { "type": "Point", "coordinates": [-77.8864, 38.4973] } },
+    { "type": "Feature", "properties": { "name": "King George Data Center", "company": "Amazon", "status": "Delayed", "value_b": 6.00 }, "geometry": { "type": "Point", "coordinates": [-77.1808, 38.2691] } },
+    { "type": "Feature", "properties": { "name": "Powhatan Technology Park", "company": "Province Group", "status": "Delayed", "value_b": 3.00 }, "geometry": { "type": "Point", "coordinates": [-77.6760, 37.5074] } },
+    { "type": "Feature", "properties": { "name": "Rock Creek Data Center Campus", "company": "WUSF 5 Rock Creek East", "status": "Delayed", "value_b": 0.75 }, "geometry": { "type": "Point", "coordinates": [-97.4544, 32.6069] } },
+    { "type": "Feature", "properties": { "name": "Plaza 500", "company": "Starwood Capital Group", "status": "Delayed", "value_b": 0.165 }, "geometry": { "type": "Point", "coordinates": [-77.0469, 38.8048] } },
+    { "type": "Feature", "properties": { "name": "Bowers Avenue Data Center", "company": "GI Partners", "status": "Delayed", "value_b": 0.079 }, "geometry": { "type": "Point", "coordinates": [-121.9716, 37.3741] } },
+    { "type": "Feature", "properties": { "name": "Warrenton Data Center", "company": "Amazon", "status": "Delayed", "value_b": 0.0397 }, "geometry": { "type": "Point", "coordinates": [-77.7849, 38.7326] } },
+    { "type": "Feature", "properties": { "name": "Burns Harbor Data Center", "company": "Provident Realty Advisors", "status": "Delayed", "value_b": 0.1 }, "geometry": { "type": "Point", "coordinates": [-87.1191, 41.6116] } },
+    { "type": "Feature", "properties": { "name": "Manassas Ashton Data Center", "company": "Amazon", "status": "Delayed", "value_b": 0.1 }, "geometry": { "type": "Point", "coordinates": [-77.4862, 38.7364] } }
+  ]
+}

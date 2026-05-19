@@ -40,7 +40,7 @@ export const steps = [
     duration: 3
   },
   {
-    id: 'us-return',
+    id: 'us-projects',
     text: 'PLACEHOLDER',
     map: { center: [-98, 39], zoom: 4, pitch: 0, bearing: 0 },
     highlight: null,
@@ -49,7 +49,7 @@ export const steps = [
   {
     id: 'us-return',
     text: 'PLACEHOLDER',
-    map: { center: [-98, 39], zoom: 4, pitch: 0, bearing: 0 },
+    map: { center: [-77.5, 38.8], zoom: 7, pitch: 0, bearing: 0 },
     highlight: null,
     duration: 2.5
   }

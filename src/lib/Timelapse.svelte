@@ -93,7 +93,7 @@
   .year-labels span {
     font-family: 'Helvetica Neue', sans-serif;
     font-size: 0.68rem;
-    color: #888;
+    color: #ffffff;
     letter-spacing: 0.05em;
     user-select: none;
   }
@@ -141,6 +141,6 @@
     font-size: 0.65rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #666;
+    color: #ffffff;
   }
 </style>

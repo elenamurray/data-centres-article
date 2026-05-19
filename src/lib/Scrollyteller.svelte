@@ -46,17 +46,17 @@
 
   .scroll-step {
     display: block;
-    padding: 0 25rem;
+    padding: 0 0 0 clamp(1.5rem, 4vw, 3.5rem);
     pointer-events: none;
   }
 
   .step-card {
     position: sticky;
-    bottom: 5rem;
+    bottom: clamp(3rem, 5vh, 5rem);
     display: inline-block;
     background: rgba(255, 255, 255, 0.75);
     padding: 1.5rem 1.75rem;
-    max-width: 360px;
+    width: clamp(260px, 28vw, 380px);
     border-radius: 2px;
     box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
     pointer-events: auto;
