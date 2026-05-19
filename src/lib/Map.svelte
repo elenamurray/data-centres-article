@@ -1,9 +1,9 @@
 <script>
   import { onMount, onDestroy } from 'svelte';
-  import mapboxgl from 'mapbox-gl';
-  import 'mapbox-gl/dist/mapbox-gl.css';
-  import { PUBLIC_MAPBOX_TOKEN } from '$env/static/public';
+  import maplibregl from 'maplibre-gl';
+  import 'maplibre-gl/dist/maplibre-gl.css';
   import { steps } from '$lib/steps.js';
+  import { base } from '$app/paths';
 
   export let currentStep = 0;
 
@@ -21,14 +21,11 @@
   ];
 
   onMount(() => {
-    mapboxgl.accessToken = PUBLIC_MAPBOX_TOKEN;
-
-    map = new mapboxgl.Map({
+    map = new maplibregl.Map({
       container,
-      // Blank white canvas — all layers added manually
       style: {
         version: 8,
-        glyphs: 'mapbox://fonts/mapbox/{fontstack}/{range}.pbf',
+        glyphs: 'https://fonts.openmaptiles.org/{fontstack}/{range}.pbf',
         sources: {},
         layers: [
           { id: 'background', type: 'background', paint: { 'background-color': '#ffffff' } }
@@ -51,20 +48,19 @@
     map.keyboard.disable();
     map.boxZoom.disable();
 
-    map.addControl(new mapboxgl.AttributionControl(), 'bottom-left');
+    map.addControl(new maplibregl.AttributionControl(), 'bottom-left');
 
     map.on('load', async () => {
       // ── Data centre SDF icon ───────────────────────────────
-      const iconImage = await new Promise((resolve, reject) =>
-        map.loadImage('/icon.png', (err, img) => err ? reject(err) : resolve(img))
-      );
-      map.addImage('dc-icon', iconImage, { sdf: true });
+      const iconResponse = await map.loadImage(`${base}/icon.png`);
+      map.addImage('dc-icon', iconResponse.data, { sdf: true });
 
       // ── Satellite (hidden by default, shown on satellite steps) ─
       map.addSource('satellite', {
         type: 'raster',
-        url: 'mapbox://mapbox.satellite',
-        tileSize: 256
+        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+        tileSize: 256,
+        attribution: '© Esri'
       });
 
       map.addLayer({
@@ -78,7 +74,7 @@
       // ── US states ──────────────────────────────────────────
       map.addSource('us-states', {
         type: 'geojson',
-        data: '/data/us-states.geojson'
+        data: `${base}/data/us-states.geojson`
       });
 
       map.addLayer({
@@ -98,7 +94,7 @@
       // ── Data centres (unclustered — for projects step) ────
       map.addSource('datacenters-raw', {
         type: 'geojson',
-        data: '/data/datacenters.geojson'
+        data: `${base}/data/datacenters.geojson`
       });
 
       map.addLayer({
@@ -119,7 +115,7 @@
       // ── Data centres (clustered) ───────────────────────────
       map.addSource('datacenters', {
         type: 'geojson',
-        data: '/data/datacenters.geojson',
+        data: `${base}/data/datacenters.geojson`,
         cluster: true,
         clusterMaxZoom: 12,
         clusterRadius: 45
@@ -232,7 +228,7 @@
       // ── Blocked / Delayed projects overlay ────────────────
       map.addSource('dc-projects', {
         type: 'geojson',
-        data: '/data/dc-projects.geojson'
+        data: `${base}/data/dc-projects.geojson`
       });
 
       const projectRadius = ['interpolate', ['linear'],
@@ -287,7 +283,7 @@
       // ── Virginia city landmarks ────────────────────────────
       map.addSource('va-cities', {
         type: 'geojson',
-        data: '/data/va-cities.geojson'
+        data: `${base}/data/va-cities.geojson`
       });
 
       // Tier 1 — major Virginia cities (virginia-zoom + data-centre-alley)
@@ -367,7 +363,7 @@
       });
 
       // ── Hover popups ──────────────────────────────────────
-      popup = new mapboxgl.Popup({
+      popup = new maplibregl.Popup({
         closeButton: false,
         closeOnClick: false,
         offset: 8
@@ -540,7 +536,7 @@
     height: 100%;
   }
 
-  :global(.mapboxgl-popup-content) {
+  :global(.maplibregl-popup-content) {
     font-family: 'Helvetica Neue', sans-serif;
     font-size: 0.75rem;
     color: #1a1a2e;
@@ -550,13 +546,13 @@
     line-height: 1.5;
   }
 
-  :global(.mapboxgl-popup-content strong) {
+  :global(.maplibregl-popup-content strong) {
     display: block;
     font-size: 0.78rem;
     margin-bottom: 0.1rem;
   }
 
-  :global(.mapboxgl-popup-content span) {
+  :global(.maplibregl-popup-content span) {
     color: #666;
   }
 
@@ -565,7 +561,7 @@
     color: #005DFF;
   }
 
-  :global(.mapboxgl-popup-tip) {
+  :global(.maplibregl-popup-tip) {
     display: none;
   }
 </style>

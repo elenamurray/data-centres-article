@@ -8,6 +8,7 @@
   import TreatedControlChart from '$lib/TreatedControlChart.svelte';
   import ChartScrolly from '$lib/ChartScrolly.svelte';
   import { steps } from '$lib/steps.js';
+  import { base } from '$app/paths';
 
   const priceChartSteps = [
     'This chart shows how residential electricity prices in Virginia compare with the U.S. average over time.',
@@ -37,7 +38,7 @@
 <header class="hero">
   <div class="hero-image">
     <!-- Replace with your hero image — e.g. a data centre aerial photo -->
-    <img src="/google_earth/title_image.png" alt="Loudoun County, Virginia data centre development" />
+    <img src="{base}/google_earth/title_image.png" alt="Loudoun County, Virginia data centre development" />
   </div>
   <div class="hero-text">
     <p class="kicker">Hertie School: Data Journalism</p>
@@ -255,7 +256,50 @@
 <section class="methodology">
   <div class="methodology-inner">
     <h3>Methodology</h3>
-    <p class="placeholder">[Methodology to be added here]</p>
+    <p>Data Sources:</p>
+
+    <p>
+      <a href="https://data.msdlive.org/records/p147s-4h760">
+        IM3 Open Source Data Center Atlas
+      </a><br>
+    
+      <a href="https://www.datacenterwatch.org/report">
+        Data Center Watch
+      </a><br>
+    
+      <a href="https://dataminer2.pjm.com/feed/rt_hrl_lmps/definition">
+        PJM Wholesale Pricing Data
+      </a><br>
+    
+      <a href="https://www.census.gov/data/developers/data-sets/acs-5year.html">
+        US Census Bureau – Demographics
+      </a><br>
+    
+      <a href="https://www.eia.gov/electricity/data/browser/#/topic/7?agg=0,1&geo=g0000001&endsec=u&linechart=ELEC.PRICE.US-RES.A~ELEC.PRICE.VA-ALL.A~ELEC.PRICE.VA-RES.A~ELEC.PRICE.VA-COM.A~ELEC.PRICE.VA-IND.A~ELEC.PRICE.US-ALL.A~ELEC.PRICE.US-COM.A~ELEC.PRICE.US-IND.A&columnchart=ELEC.PRICE.US-ALL.A&map=ELEC.PRICE.US-ALL.A&freq=A&start=2015&end=2025&ctype=linechart&ltype=pin&rtype=s&pin=&rse=0&maptype=0">
+        EIA – Retail Energy Prices
+      </a><br>
+    
+      <a href="https://ourgridfuture.org/">
+        Substation Data
+      </a>
+    </p>
+    <p>
+      Data Centres Data: 
+      The Pacific Northwest National Laboratory (PNNL) has compiled a dataset of existing data centre facilities across the United States - the IM3 Open Source Data Center Atlas. The locations of these facilities are derived from OpenStreetMap (OSM), a crowd-sourced database. At the time of writing it was last updated in February 2026. 
+    </p>
+    <p>
+      Wholesale Price Data:
+      Graph 3 uses wholesale electricity price data from PJM, the regional transmission organisation that operates across Virginia. PJM uses a nodal pricing system known as Locational Marginal Pricing (LMP), in which electricity prices are calculated at thousands of individual nodes across the transmission network, typically corresponding to substations or grid connection points.
+      LMP data was sourced from PJM’s public Data Miner 2 platform through its open API. PJM publishes hourly real-time electricity prices at the pricing node (pnode) level, where each pnode represents a physical location within the grid at which electricity prices are calculated and recorded.
+      As PJM’s published LMP data does not include geographic coordinates, pnode names were matched to corresponding substations using naming conventions within the transmission network. Substation coordinates were then used to infer the geographic locations of pnodes. Substation location data was sourced from an open-source dataset published by Oak Ridge National Laboratory and partner institutions in 2022. 
+     The matching process identified 499 geolocated substations, corresponding to 1,139 unique pnode IDs. Multiple pnodes can share the same substation location while retaining distinct identifiers. The dataset was then filtered to include only Virginia-based pnodes and restricted to pnodes classified as “LOAD”, resulting in a final sample of 899 unique pnode identifiers. Hourly LMP data was collected for the period between January 2015 and December 2025.
+    </p>
+    <p>
+      Graph 3 includes data from a matched sample of 10 census tracts containing at least 1 data centre, and 57 control tracts (without data centres). Tracts are matched according to: log population, proportion of white residents, proportion of residents with at least a high school education, log median household income, and log number of housing units from pre-treatment tract-level ACS data. Balancing is implemented as treated census tracts may have systematically different pre-treatment characteristics to control tracts, that could otherwise confound the relationship between treatment and prices. Prices are averaged across nodes if there are multiple in a tract. The treatment year of a tract is verified by combining manual research with AI-assisted data collection and verification, to construct a year variable for data centre entry – either the construction completion year or the beginning year of operation – from facility profiles on Baxtel.com (a data centre intelligence platform providing power capacity, location, and construction information), permitting and interconnection records, and operator publications.
+    </p>
+    <p>
+    Research, data collection, processing and analysis, design, and writing by Elena Murray. Thank you also to Corbin Cerby who contributed to the data collection and research used for this article.
+    </p>
   </div>
 </section>
 

@@ -1,12 +1,14 @@
 <script>
+  import { base } from '$app/paths';
+
   let current = 0;
 
   const images = [
-    { year: '2005', src: '/google_earth/2005.jpg' },
-    { year: '2010', src: '/google_earth/2010.jpg' },
-    { year: '2015', src: '/google_earth/2015.jpg' },
-    { year: '2020', src: '/google_earth/2020.jpg' },
-    { year: '2025', src: '/google_earth/2025.jpg' },
+    { year: '2005', src: `${base}/google_earth/2005.jpg` },
+    { year: '2010', src: `${base}/google_earth/2010.jpg` },
+    { year: '2015', src: `${base}/google_earth/2015.jpg` },
+    { year: '2020', src: `${base}/google_earth/2020.jpg` },
+    { year: '2025', src: `${base}/google_earth/2025.jpg` },
   ];
 </script>
 
