@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "name": "Richmond", "tier": 1 }, "geometry": { "type": "Point", "coordinates": [-77.436, 37.541] } },
+    { "type": "Feature", "properties": { "name": "Virginia Beach", "tier": 1 }, "geometry": { "type": "Point", "coordinates": [-75.978, 36.853] } },
+    { "type": "Feature", "properties": { "name": "Roanoke", "tier": 1 }, "geometry": { "type": "Point", "coordinates": [-79.941, 37.271] } },
+    { "type": "Feature", "properties": { "name": "Charlottesville", "tier": 1 }, "geometry": { "type": "Point", "coordinates": [-78.477, 38.029] } },
+    { "type": "Feature", "properties": { "name": "Fredericksburg", "tier": 1 }, "geometry": { "type": "Point", "coordinates": [-77.461, 38.303] } },
+    { "type": "Feature", "properties": { "name": "Winchester", "tier": 1 }, "geometry": { "type": "Point", "coordinates": [-78.164, 39.186] } },
+    { "type": "Feature", "properties": { "name": "Arlington", "tier": 1 }, "geometry": { "type": "Point", "coordinates": [-77.107, 38.882] } },
+    { "type": "Feature", "properties": { "name": "Alexandria", "tier": 2 }, "geometry": { "type": "Point", "coordinates": [-77.047, 38.805] } },
+    { "type": "Feature", "properties": { "name": "Washington D.C.", "tier": 2 }, "geometry": { "type": "Point", "coordinates": [-77.037, 38.907] } },
+    { "type": "Feature", "properties": { "name": "Ashburn", "tier": 2 }, "geometry": { "type": "Point", "coordinates": [-77.488, 39.044] } },
+    { "type": "Feature", "properties": { "name": "Herndon", "tier": 2 }, "geometry": { "type": "Point", "coordinates": [-77.386, 38.970] } },
+    { "type": "Feature", "properties": { "name": "Sterling", "tier": 2 }, "geometry": { "type": "Point", "coordinates": [-77.429, 39.001] } },
+    { "type": "Feature", "properties": { "name": "Dulles", "tier": 2 }, "geometry": { "type": "Point", "coordinates": [-77.456, 38.944] } },
+    { "type": "Feature", "properties": { "name": "Leesburg", "tier": 2 }, "geometry": { "type": "Point", "coordinates": [-77.563, 39.116] } },
+    { "type": "Feature", "properties": { "name": "Chantilly", "tier": 2 }, "geometry": { "type": "Point", "coordinates": [-77.415, 38.891] } },
+    { "type": "Feature", "properties": { "name": "Fairfax", "tier": 2 }, "geometry": { "type": "Point", "coordinates": [-77.306, 38.846] } },
+    { "type": "Feature", "properties": { "name": "Tysons", "tier": 2 }, "geometry": { "type": "Point", "coordinates": [-77.234, 38.919] } },
+    { "type": "Feature", "properties": { "name": "Falls Church", "tier": 2 }, "geometry": { "type": "Point", "coordinates": [-77.171, 38.882] } }
+  ]
+}

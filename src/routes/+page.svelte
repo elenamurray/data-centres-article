@@ -1,10 +1,14 @@
 <script>
   import Map from '$lib/Map.svelte';
   import Scrollyteller from '$lib/Scrollyteller.svelte';
-  import ImageCarousel from '$lib/ImageCarousel.svelte';
+  import Timelapse from '$lib/Timelapse.svelte';
+  import MapLegend from '$lib/MapLegend.svelte';
   import { steps } from '$lib/steps.js';
+  import { fly, fade } from 'svelte/transition';
 
   let currentStep = 0;
+  $: showTimelapse = steps[currentStep]?.showTimelapse ?? false;
+  $: showLegend = !steps[currentStep]?.satellite && !steps[currentStep]?.showTimelapse;
 </script>
 
 <svelte:head>
@@ -14,8 +18,12 @@
 
 <!-- Hero -->
 <header class="hero">
-  <div class="hero-content">
-    <p class="kicker">Data &amp; Energy</p>
+  <div class="hero-image">
+    <!-- Replace with your hero image — e.g. a data centre aerial photo -->
+    <img src="/google_earth/title_image.png" alt="Loudoun County, Virginia data centre development" />
+  </div>
+  <div class="hero-text">
+    <p class="kicker">Hertie School: Data Journalism</p>
     <h1>Are Data Centres Driving Up Your Electricity Bill?</h1>
     <p class="deck">
       The short answer: it depends. For residents in Virginia, home to the data centre capital of the
@@ -26,14 +34,28 @@
   </div>
 </header>
 
+<!-- Intro text -->
+<section class="intro-text">
+  <p>
+    Driven by the rise of artificial intelligence and an increasingly digital global economy,
+    investment in new data centres jumped nearly 70% between 2023 and 2025 – reaching half a
+    trillion USD in 2024 (IEA, 2025). Despite growing investment worldwide, the United States
+    remains the dominant market for data centres.
+  </p>
+</section>
+
 <!-- Scrollytelling -->
 <section class="scrolly-section">
   <div class="sticky-map">
     <Map {currentStep} />
-    {#if steps[currentStep]?.showCarousel}
-      <div class="carousel-overlay">
-        <p class="carousel-caption">Loudoun County, Virginia — 20 years of development</p>
-        <ImageCarousel />
+    {#if showLegend}
+      <div class="legend-container" transition:fade={{ duration: 300 }}>
+        <MapLegend />
+      </div>
+    {/if}
+    {#if showTimelapse}
+      <div class="timelapse-overlay" transition:fly={{ y: 24, duration: 500, opacity: 0 }}>
+        <Timelapse />
       </div>
     {/if}
   </div>
@@ -70,7 +92,7 @@
   :global(body) {
     margin: 0;
     font-family: Georgia, 'Times New Roman', serif;
-    background: #fafaf8;
+    background: #ffffff;
     color: #1a1a2e;
   }
 
@@ -83,15 +105,59 @@
     min-height: 100vh;
     display: flex;
     align-items: center;
-    justify-content: center;
-    background: #1a1a2e;
-    color: white;
-    text-align: center;
-    padding: 4rem 2rem;
+    background: #ffffff;
+    color: #1a1a2e;
   }
 
-  .hero-content {
-    max-width: 700px;
+  .hero-image {
+    flex: 0 0 52%;
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: auto;
+    max-height: 85vh;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+  }
+
+  .hero-text {
+    flex: 1;
+    padding: 3rem 4rem 3rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (max-width: 1024px) {
+    .hero {
+      flex-direction: column;
+    }
+
+    .hero-image {
+      flex: none;
+      width: 100%;
+      padding: 1rem;
+    }
+
+    .hero-image img {
+      height: auto;
+      max-height: 60vw;
+      object-fit: contain;
+    }
+
+    .hero-text {
+      flex: none;
+      width: 100%;
+      padding: 2.5rem 1.5rem;
+    }
   }
 
   .kicker {
@@ -104,30 +170,34 @@
   }
 
   h1 {
-    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
     line-height: 1.15;
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.25rem;
     font-weight: 700;
+    font-style: italic;
+    color: #1a1a2e;
+    max-width: 520px;
   }
 
   .deck {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     line-height: 1.65;
-    color: rgba(255, 255, 255, 0.78);
+    color: #444;
     margin: 0 0 1.25rem;
+    max-width: 420px;
   }
 
   .byline {
     font-family: 'Helvetica Neue', sans-serif;
     font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.45);
-    margin: 0 0 3rem;
+    color: #999;
+    margin: 0 0 2.5rem;
   }
 
   .scroll-hint {
     font-family: 'Helvetica Neue', sans-serif;
     font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.35);
+    color: #bbb;
     letter-spacing: 0.06em;
     margin: 0;
     animation: nudge 2s ease-in-out infinite;
@@ -136,6 +206,20 @@
   @keyframes nudge {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(5px); }
+  }
+
+  /* ── Intro text ── */
+  .intro-text {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 4rem 2rem 3rem;
+  }
+
+  .intro-text p {
+    font-size: 1.2rem;
+    line-height: 1.85;
+    color: #1a1a2e;
+    margin: 0;
   }
 
   /* ── Scrollytelling ── */
@@ -147,29 +231,37 @@
     position: sticky;
     top: 0;
     height: 100vh;
+    max-height: 100vh;
     width: 100%;
+    max-width: 100vw;
+    overflow: hidden;
   }
 
-  .carousel-overlay {
+  .legend-container {
     position: absolute;
-    bottom: 2rem;
-    left: 2rem;
+    bottom: 2.5rem;
+    right: 2rem;
     z-index: 20;
-    max-width: 360px;
   }
 
-  .carousel-caption {
-    font-family: 'Helvetica Neue', sans-serif;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: #888;
-    margin: 0 0 0.4rem;
+  .timelapse-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+  }
+
+  .timelapse-overlay :global(.timelapse) {
+    pointer-events: auto;
   }
 
   /* ── Article ── */
   .article-body {
-    background: #fafaf8;
+    background: #ffffff;
     padding: 5rem 2rem 6rem;
   }
 

@@ -27,7 +27,7 @@
           class:active={current === i}
           on:click={() => current = i}
           aria-label="Go to {img.year}"
-        />
+        ></button>
       {/each}
     </div>
     <button on:click={next} disabled={current === images.length - 1}>&rarr;</button>

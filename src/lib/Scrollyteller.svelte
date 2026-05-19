@@ -11,8 +11,12 @@
     scroller = scrollama();
 
     scroller
-      .setup({ step: '.scroll-step', offset: 0.5 })
-      .onStepEnter(({ index }) => { currentStep = index; });
+      .setup({ step: '.scroll-step', offset: 0.85 })
+      .onStepEnter(({ index }) => { currentStep = index; })
+      .onStepExit(({ index, direction }) => {
+        // When scrolling back up past the first step, reset to step 0
+        if (direction === 'up' && index === 0) currentStep = 0;
+      });
 
     const onResize = () => scroller.resize();
     window.addEventListener('resize', onResize);
@@ -24,13 +28,13 @@
 
 <div class="steps-container">
   {#each steps as step, i}
-    <div class="scroll-step" class:active={currentStep === i}>
-      <div class="step-card">
+    <div class="scroll-step" class:active={currentStep === i} style="height: {(step.duration ?? 1) * 100}vh">
+        <div class="step-card">
         <p>{step.text}</p>
       </div>
     </div>
   {/each}
-  <div class="spacer" />
+  <div class="spacer"></div>
 </div>
 
 <style>
@@ -41,23 +45,22 @@
   }
 
   .scroll-step {
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding: 0 2.5rem;
+    display: block;
+    padding: 0 25rem;
     pointer-events: none;
   }
 
   .step-card {
-    background: rgba(255, 255, 255, 0.93);
-    border-left: 3px solid #e63946;
+    position: sticky;
+    bottom: 5rem;
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.75);
     padding: 1.5rem 1.75rem;
     max-width: 360px;
     border-radius: 2px;
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
     pointer-events: auto;
-    transition: opacity 0.3s;
+    transition: opacity 0.0s;
     opacity: 0.6;
   }
 

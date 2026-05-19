@@ -6,7 +6,8 @@
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "process-data": "node scripts/csv-to-geojson.js"
+    "process-data": "node scripts/csv-to-geojson.js",
+    "generate-states": "node scripts/generate-us-states.js"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.0",
@@ -15,8 +16,11 @@
     "vite": "^8.0.0"
   },
   "dependencies": {
+    "d3-geo": "^3.1.1",
     "mapbox-gl": "^3.0.0",
-    "scrollama": "^3.2.0"
+    "scrollama": "^3.2.0",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
   },
   "type": "module"
 }
